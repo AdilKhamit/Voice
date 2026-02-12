@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Startup Voice 2026 — Онлайн голосование</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="background-glow" aria-hidden="true"></div>
+
+    <header class="hero">
+      <p class="tag">Организатор: Startup Voice</p>
+      <h1>Онлайн голосование стартап-проектов</h1>
+      <p class="subtitle">
+        Перед голосованием подтвердите номер телефона. После проверки кода вы
+        сможете выбрать одного финалиста из 10 сильных команд.
+      </p>
+      <div class="stats">
+        <article>
+          <span id="totalVotes">0</span>
+          <p>Всего голосов</p>
+        </article>
+        <article>
+          <span>10</span>
+          <p>Финалистов</p>
+        </article>
+        <article>
+          <span>1</span>
+          <p>Голос на участника</p>
+        </article>
+      </div>
+    </header>
+
+    <main>
+      <section class="verification" id="verificationPanel">
+        <h2>Проверка участника</h2>
+        <p>
+          Для защиты от накрутки введите номер телефона. Мы отправим код
+          подтверждения, и после ввода кода откроется голосование.
+        </p>
+
+        <form id="phoneForm" class="verification-form" autocomplete="off">
+          <label for="phoneInput">Номер телефона</label>
+          <div class="form-row">
+            <input
+              id="phoneInput"
+              type="tel"
+              inputmode="tel"
+              placeholder="+7 700 123 45 67"
+              required
+            />
+            <button type="submit">Отправить код</button>
+          </div>
+        </form>
+
+        <form id="codeForm" class="verification-form hidden" autocomplete="off">
+          <label for="codeInput">Код из SMS</label>
+          <div class="form-row">
+            <input
+              id="codeInput"
+              type="text"
+              inputmode="numeric"
+              maxlength="6"
+              placeholder="6-значный код"
+              required
+            />
+            <button type="submit">Подтвердить</button>
+          </div>
+          <p class="hint" id="codeHint"></p>
+        </form>
+      </section>
+
+      <section class="projects locked" id="projects"></section>
+    </main>
+
+    <template id="projectTemplate">
+      <article class="project-card">
+        <div class="project-head">
+          <div>
+            <h2 class="project-name"></h2>
+            <p class="project-author"></p>
+          </div>
+          <span class="project-category"></span>
+        </div>
+
+        <p class="project-description"></p>
+
+        <div class="progress-wrap">
+          <div class="progress-bar">
+            <span class="progress-fill"></span>
+          </div>
+          <p class="progress-text"></p>
+        </div>
+
+        <button class="vote-button" type="button">Проголосовать</button>
+      </article>
+    </template>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
